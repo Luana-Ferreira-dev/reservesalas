@@ -1,5 +1,6 @@
 package br.com.luana.reserve_salas.service;
 
+import br.com.luana.reserve_salas.dto.AtualizarSalaDto;
 import br.com.luana.reserve_salas.dto.CadastrarSalaDto;
 import br.com.luana.reserve_salas.dto.SalaDto;
 import br.com.luana.reserve_salas.exception.RecursoNaoEncontradoException;
@@ -43,11 +44,33 @@ public class SalaService {
 
     @Transactional(readOnly = true)
     public SalaDto buscarPorId(Long id){
-        Sala sala = salaRepository.findById(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Sala não encontrada"));
+        Sala sala = buscarSala(id);
 
         return new SalaDto(sala);
     }
 
+    @Transactional
+    public SalaDto atualizar(Long id, AtualizarSalaDto dto) {
+        Sala sala = buscarSala(id);
 
+        if (salaRepository.existsByNomeAndIdNot(dto.nome(), id)) {
+            throw new RegraDeNegocioException("Já existe uma sala com esse nome.");
+        }
+
+        sala.atualizar(dto);
+
+        return new SalaDto(sala);
+    }
+
+    @Transactional
+    public void inativar(Long id) {
+        Sala sala = buscarSala(id);
+
+        sala.inativar();
+    }
+
+    private Sala buscarSala(Long id) {
+        return salaRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Sala não encontrada"));
+    }
 }

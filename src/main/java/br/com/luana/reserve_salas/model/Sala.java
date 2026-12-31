@@ -1,5 +1,6 @@
 package br.com.luana.reserve_salas.model;
 
+import br.com.luana.reserve_salas.dto.AtualizarSalaDto;
 import br.com.luana.reserve_salas.dto.CadastrarSalaDto;
 import jakarta.persistence.*;
 
@@ -41,6 +42,18 @@ public class Sala {
         this.telefone = salaDto.telefone();
         this.email = salaDto.email();
         this.statusSala = StatusSala.ATIVA;
+    }
+
+    public void atualizar(AtualizarSalaDto salaDto) {
+        this.nome = salaDto.nome();
+        this.descricao = salaDto.descricao();
+        this.capacidade = salaDto.capacidade();
+        this.telefone = salaDto.telefone();
+        this.email = salaDto.email();
+    }
+
+    public void inativar() {
+        this.statusSala = StatusSala.INATIVA;
     }
 
     public Long getId() {
